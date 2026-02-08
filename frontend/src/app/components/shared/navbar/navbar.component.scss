@@ -1,0 +1,437 @@
+/* Renk Paleti */
+$primary-color: #F5A623; // Sarı/Turuncu (İş makinaları rengi)
+$secondary-color: #333333; // Koyu gri
+$text-color: #444444; // Metin rengi
+$light-bg: #f8f9fa; // Açık arkaplan
+$white: #ffffff; // Beyaz
+$border-color: #e9ecef; // Kenarlık rengi
+$hover-color: #E74C3C; // Turuncu/kırmızı hover efekti
+$shadow-color: rgba(0, 0, 0, 0.15); // Gölge rengi
+
+/* Top Bar Stilleri */
+.top-bar {
+  background-color: $secondary-color;
+  padding: 0.5rem 0;
+  font-size: 0.875rem;
+
+  .top-info {
+    color: $white;
+
+    i {
+      color: $primary-color;
+    }
+  }
+
+  .top-link {
+    color: $white;
+    text-decoration: none;
+    font-weight: 500;
+
+    &:hover {
+      color: $primary-color;
+    }
+  }
+}
+
+/* Ana Navbar Stilleri */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.25rem 1rem;
+  background-color: $white;
+  box-shadow: 0 2px 8px $shadow-color;
+  position: relative;
+  z-index: 1030;
+  /* Yüksek z-index değeri ile canvas menünün üstte kalmasını sağlar */
+  min-height: 80px; // Navbar'a minimum yükseklik verdim
+
+  .container-fluid {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+
+  .navbar-brand {
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      text-decoration: none;
+      color: $secondary-color;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      height: 100%; // Logo container'ının tam yükseklik alması
+
+      .logo-img {
+        height: 70px; // Logo boyutunu büyüttüm
+        width: auto;
+        max-width: 250px; // Maksimum genişliği artırdım
+        object-fit: contain;
+        transition: transform 0.3s ease;
+
+        &:hover {
+          transform: scale(1.02); // Hover efektini azalttım
+        }
+      }
+    }
+  }
+
+  .navbar-menu {
+    .nav-links {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      gap: 2rem;
+
+      .nav-item {
+        position: relative;
+        /* Dropdown konumlandırmak için */
+
+        a {
+          text-decoration: none;
+          color: $text-color;
+          font-weight: 500;
+          transition: color 0.3s ease;
+          display: block;
+          /* Tüm alanın tıklanabilir olması için */
+          padding: 0.5rem 0;
+
+          &:hover {
+            color: $primary-color;
+          }
+
+          &.active {
+            color: $primary-color;
+            font-weight: 600;
+          }
+
+          &.dropdown-toggle {
+            position: relative;
+            padding-right: 1.25rem;
+            cursor: pointer;
+
+            &::after {
+              content: '';
+              position: absolute;
+              right: 0;
+              top: 50%;
+              transform: translateY(-50%);
+              width: 0;
+              height: 0;
+              border-left: 5px solid transparent;
+              border-right: 5px solid transparent;
+              border-top: 5px solid $text-color;
+              transition: transform 0.3s ease;
+            }
+          }
+        }
+
+        /* Dropdown Menü Stilleri */
+        .dropdown-menu {
+          position: absolute;
+          top: 100%;
+          left: 0;
+          min-width: 200px;
+          background-color: $white;
+          box-shadow: 0 4px 12px $shadow-color;
+          border-radius: 4px;
+          padding: 0.5rem 0;
+          opacity: 0;
+          visibility: hidden;
+          transform: translateY(10px);
+          transition: all 0.3s ease;
+          z-index: 100;
+
+          li {
+            list-style: none;
+
+            a {
+              display: block;
+              padding: 0.5rem 1rem;
+              color: $text-color;
+              text-decoration: none;
+
+              &:hover {
+                background-color: $light-bg;
+                color: $primary-color;
+              }
+
+              &.active {
+                color: $primary-color;
+                background-color: rgba($primary-color, 0.1);
+              }
+            }
+          }
+        }
+
+        .dropdown-menu.show {
+          opacity: 1;
+          visibility: visible;
+          transform: translateY(0);
+        }
+      }
+    }
+
+    /* Menü Başlık ve Alt Bilgi Stilleri */
+    .menu-header,
+    .menu-footer {
+      display: none;
+      /* Masaüstü görünümünde gizli */
+    }
+  }
+
+  /* Overlay - Mobil menü arkaplanı karartma */
+  .menu-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1040;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+
+    &.active {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  /* Mobil Görünüm Stilleri */
+  @media (max-width: 768px) {
+    padding: 0 1rem; // Mobilde padding'i daha da azalttım
+    min-height: 70px; // Mobilde minimum yükseklik
+
+    .navbar-brand {
+      .logo {
+        .logo-img {
+          height: 65px; // Mobilde daha büyük logo
+          max-width: 200px;
+        }
+      }
+    }
+
+    .menu-overlay {
+      display: block;
+    }
+
+    .menu-toggle {
+      display: block;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.75rem;
+      z-index: 1050;
+
+      .icon-bar {
+        display: block;
+        width: 28px;
+        height: 3px;
+        background-color: $secondary-color;
+        margin: 5px 0;
+        border-radius: 2px;
+        transition: all 0.3s ease;
+      }
+    }
+
+    .navbar-menu {
+      position: fixed;
+      top: 0;
+      right: -300px;
+      /* Başlangıçta ekranın dışında */
+      width: 280px;
+      /* Canvas genişliği */
+      height: 100vh;
+      background-color: $white;
+      padding: 0;
+      transition: right 0.3s ease;
+      /* Sağdan sola kayma animasyonu */
+      z-index: 1050;
+      display: flex;
+      flex-direction: column;
+
+      &.active {
+        right: 0;
+        /* Aktif olduğunda ekrana girer */
+      }
+
+      /* Canvas Menü Başlık */
+      .menu-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.5rem 1.5rem; // Padding'i azalttım
+        border-bottom: 1px solid $border-color;
+        background-color: $secondary-color;
+        min-height: 70px; // Minimum yükseklik verdim
+
+        .logo {
+          font-size: 1.2rem;
+          font-weight: bold;
+          color: $white;
+          display: flex;
+          align-items: center;
+          height: 100%; // Tam yükseklik
+
+          .logo-img-mobile {
+            height: 60px; // Boyutu büyüttüm
+            width: auto;
+            max-width: 180px; // Maksimum genişlik arttım
+            object-fit: contain;
+            filter: brightness(0) invert(1); // Logoyu beyaz yapmak için
+          }
+        }
+
+        .close-menu {
+          background: none;
+          border: none;
+          color: $white;
+          font-size: 1.25rem;
+          cursor: pointer;
+        }
+      }
+
+      /* Canvas Menü İçeriği */
+      .nav-links {
+        flex-direction: column;
+        gap: 0 !important;
+        padding: 1rem 0 !important;
+        overflow-y: auto;
+        flex-grow: 1;
+
+        .nav-item {
+          width: 100%;
+          border-bottom: 1px solid $border-color;
+
+          a {
+            padding: 0.75rem 1.5rem !important;
+            font-size: 1rem;
+
+            &.dropdown-toggle::after {
+              right: 1.5rem;
+            }
+          }
+
+          .dropdown-menu {
+            position: static;
+            width: 100%;
+            box-shadow: none;
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+
+            &.show {
+              max-height: 200px;
+              /* Yeterince yüksek bir değer */
+            }
+
+            li a {
+              padding-left: 2.5rem !important;
+              font-size: 0.95rem;
+            }
+          }
+        }
+      }
+
+      /* Canvas Menü Alt */
+      .menu-footer {
+        display: block;
+        padding: 1.5rem;
+        border-top: 1px solid $border-color;
+
+        .social-icons {
+          display: flex;
+          gap: 1rem;
+          margin-bottom: 1rem;
+
+          .social-icon {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: $light-bg;
+            color: $secondary-color;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            text-decoration: none;
+
+            &:hover {
+              background-color: $primary-color;
+              color: $white;
+            }
+          }
+        }
+
+        .contact-info {
+          p {
+            margin-bottom: 0.5rem;
+            color: $text-color;
+
+            i {
+              color: $primary-color;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+/* Top Bar için Mobil Media Query */
+@media (max-width: 768px) {
+  .top-bar {
+    .row>div {
+      text-align: center !important;
+      margin-bottom: 0.5rem;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
+/* Mobil için özel düzenlemeler (max-width: 576px) */
+@media (max-width: 576px) {
+  .navbar {
+    min-height: 60px;
+    padding: 0.25rem 0.5rem;
+
+    .container-fluid {
+      padding-left: 0.5rem;
+      padding-right: 0.5rem;
+    }
+
+    .navbar-brand .logo .logo-img {
+      height: 45px;
+      /* Daha küçük logo */
+      max-width: 140px;
+    }
+
+    .menu-toggle {
+      padding: 0.25rem;
+
+      .icon-bar {
+        width: 22px;
+        height: 2px;
+        margin: 4px 0;
+      }
+    }
+  }
+}

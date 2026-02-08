@@ -1,0 +1,68 @@
+<div class="container-fluid p-0" (keydown)="onKeyDown($event)" tabindex="0">
+  <!-- Sayfa Başlığı Banner -->
+  <section class="page-header">
+    <div class="overlay"></div>
+    <div class="container">
+      <div class="page-header-content">
+        <h1>Galeri</h1>
+        <div class="breadcrumb-container">
+          <ul class="breadcrumb">
+            <li><a routerLink="/">Ana Sayfa</a></li>
+            <li class="active">Galeri</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galeri İçerik Bölümü -->
+  <section class="gallery-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12 text-center">
+          <div class="section-title">
+            <h2><span>Galeri</span></h2>
+            <p class="lead">Çalışmalarımızdan kareler</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-lg-3 col-md-4 col-sm-6 mb-4" *ngFor="let image of galleryImages">
+          <div class="gallery-item" (click)="openModal(image)">
+            <img [src]="image.src" [alt]="image.alt" class="img-fluid">
+            <div class="gallery-overlay">
+              <i class="bi bi-zoom-in"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal/Popup -->
+  <div class="image-modal" *ngIf="isModalOpen" (click)="onModalClick($event)">
+    <div class="modal-content">
+      <button class="close-btn" (click)="closeModal()">
+        <i class="bi bi-x-lg"></i>
+      </button>
+      
+      <!-- Önceki Resim Butonu -->
+      <button class="nav-btn prev-btn ms-4" (click)="previousImage()" [class.disabled]="isFirstImage">
+        <i class="bi bi-chevron-left"></i>
+      </button>
+      
+      <!-- Sonraki Resim Butonu -->
+      <button class="nav-btn next-btn me-4" (click)="nextImage()" [class.disabled]="isLastImage">
+        <i class="bi bi-chevron-right"></i>
+      </button>
+      
+      <img [src]="selectedImage?.src" [alt]="selectedImage?.alt" class="modal-image">
+      
+      <!-- Resim Sayacı -->
+      <div class="image-counter">
+        {{ currentIndex + 1 }} / {{ galleryImages.length }}
+      </div>
+    </div>
+  </div>
+</div>

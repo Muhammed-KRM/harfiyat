@@ -1,0 +1,105 @@
+<div class="container-fluid p-0">
+  <!-- Hero Slider Section -->
+  <section class="slider-section">
+    <div class="slider-container">
+      <img src="assets/kart.jpeg" alt="Bayramiç Hafriyat Kartvizit" class="overlay-card wow fadeInRight animated"
+        data-wow-delay="0.5s">
+      <div class="slide active">
+        <div class="slide-bg" style="background-image: url('assets/slide-1.jpg');">
+          <div class="slide-content">
+            <h1 class="wow zoomIn animated">Hafriyat & Yıkım Hizmetleri</h1>
+            <p class="wow fadeInUp animated">Sektöründe Lider 35 Yıllık Tecrübe</p>
+            <div class="slide-buttons">
+              <a routerLink="/about" class="btn btn-primary">Hakkımızda</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shortcut Boxes Section -->
+  <section class="shortcut-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4">
+          <div class="shortcut-box">
+            <div class="shortcut-image">
+              <a routerLink="/about" class="overlay">
+                <img src="assets/about-thumbnail.jpg" alt="Hakkımızda">
+                <div class="shortcut-icon">
+                  <i class="bi bi-building"></i>
+                </div>
+              </a>
+            </div>
+            <div class="shortcut-text">
+              <h4>Hakkımızda</h4>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="shortcut-box">
+            <div class="shortcut-image">
+              <a routerLink="/ongoing-projects" class="overlay">
+                <img src="assets/ongoing-projects-thumbnail.jpg" alt="Devam Eden Projeler">
+                <div class="shortcut-icon">
+                  <i class="bi bi-hammer"></i>
+                </div>
+              </a>
+            </div>
+            <div class="shortcut-text">
+              <h4>Devam Eden Projeler</h4>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="shortcut-box">
+            <div class="shortcut-image">
+              <a routerLink="/completed-projects" class="overlay">
+                <img src="assets/completed-projects-thumbnail.jpg" alt="Tamamlanan Projeler">
+                <div class="shortcut-icon">
+                  <i class="bi bi-check-circle"></i>
+                </div>
+              </a>
+            </div>
+            <div class="shortcut-text">
+              <h4>Tamamlanan Projeler</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kullandığımız Makineler Section -->
+  <section class="services-section">
+    <div class="container">
+      <div class="section-title text-center">
+        <h2><span>Kullandığımız Makineler</span></h2>
+      </div>
+      <div class="row">
+        <ng-container *ngFor="let machine of machineImages; let i = index">
+          <div class="col-lg-3 col-md-6 mb-4">
+            <div class="service-box">
+              <img [src]="machine.src" [alt]="machine.alt" class="service-img" (click)="openModal(i)"
+                style="cursor:pointer">
+              <h4>{{ machine.title }}</h4>
+              <p>{{ machine.desc }}</p>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal/Lightbox -->
+  <div class="modal-backdrop" *ngIf="showModal" (click)="closeModal()"></div>
+  <div class="modal-gallery" *ngIf="showModal">
+    <button class="close-btn" (click)="closeModal()">&times;</button>
+    <button class="nav-btn left" (click)="prevImage()">&#8592;</button>
+    <img [src]="machineImages[selectedImageIndex].src" [alt]="machineImages[selectedImageIndex].alt" class="modal-img">
+    <div class="modal-title">{{ machineImages[selectedImageIndex].title }}</div>
+    <button class="nav-btn right" (click)="nextImage()">&#8594;</button>
+  </div>
+
+</div>

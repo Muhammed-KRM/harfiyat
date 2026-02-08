@@ -1,0 +1,334 @@
+/* Fragment Navigation İçin Scroll Offset */
+html {
+  scroll-padding-top: 120px; /* Navbar yüksekliği + ekstra margin */
+}
+
+#hizmet-alanlari {
+  scroll-margin-top: 120px; /* Navbar yüksekliği + ekstra margin */
+  
+  &:target {
+    animation: highlightSection 2s ease-in-out;
+  }
+  
+  .section-title h2 span {
+    &::after {
+      animation: expandUnderline 1s ease-in-out;
+    }
+  }
+}
+
+/* Renk Paleti */
+$primary-color: #F5A623; // Sarı/Turuncu (İş makinaları rengi) 
+$secondary-color: #333333; // Koyu gri
+$text-color: #444444; // Metin rengi
+$light-bg: #f8f9fa; // Açık arkaplan
+$white: #ffffff; // Beyaz
+$border-color: #e9ecef; // Kenarlık rengi
+$hover-color: #E74C3C; // Turuncu/kırmızı hover efekti
+$shadow-color: rgba(0, 0, 0, 0.15); // Gölge rengi
+
+/* Sayfa Başlık Bölümü */
+.page-header {
+  position: relative;
+  background-image: none;
+  background-color: $secondary-color; /* Geçici olarak resim yerine arka plan rengi kullanıyoruz */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+  }
+  
+  .page-header-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    color: $white;
+    
+    h1 {
+      font-size: 42px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+    
+    .breadcrumb-container {
+      display: flex;
+      justify-content: center;
+      
+      .breadcrumb {
+        display: flex;
+        list-style: none;
+        background-color: transparent;
+        padding: 0;
+        margin: 0;
+        
+        li {
+          font-size: 16px;
+          display: flex;
+          align-items: center;
+          
+          &::after {
+            content: '/';
+            margin: 0 8px;
+            color: rgba(255, 255, 255, 0.7);
+          }
+          
+          &:last-child::after {
+            display: none;
+          }
+          
+          a {
+            color: $white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            
+            &:hover {
+              color: $primary-color;
+            }
+          }
+          
+          &.active {
+            color: $primary-color;
+          }
+        }
+      }
+    }
+  }
+}
+
+/* İçerik Bölümü */
+.content-section {
+  padding: 60px 0;
+  
+  .section-title {
+    margin-bottom: 50px;
+    
+    h2 {
+      font-size: 32px;
+      font-weight: 600;
+      color: $secondary-color;
+      position: relative;
+      display: inline-block;
+      
+      span {
+        position: relative;
+        z-index: 1;
+        
+        &::after {
+          content: '';
+          position: absolute;
+          left: 0;
+          bottom: -5px;
+          width: 100%;
+          height: 3px;
+          background-color: $primary-color;
+        }
+      }
+    }
+  }
+  
+  .about-content {
+    background-color: $light-bg;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    border-left: 4px solid $primary-color;
+    
+    p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #000000;
+      margin-bottom: 20px;
+      
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
+/* Hizmetler Bölümü */
+.services-section {
+  padding: 60px 0;
+  background-color: $light-bg;
+  
+  .service-box {
+    text-align: center;
+    padding: 30px 20px;
+    background-color: $white;
+    box-shadow: 0 4px 15px $shadow-color;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    height: 100%;
+    margin-bottom: 30px;
+    
+    &:hover {
+      transform: translateY(-5px);
+    }
+    
+    .service-icon {
+      margin-bottom: 20px;
+      
+      img {
+        width: 60px;
+        height: 60px;
+      }
+    }
+    
+    h4 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 15px;
+      color: $secondary-color;
+    }
+    
+    p {
+      color: $text-color;
+      margin-bottom: 0;
+      line-height: 1.6;
+    }
+  }
+
+  .service-content {
+    .service-intro {
+      font-size: 1.1rem;
+      color: $text-color;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+      text-align: justify;
+    }
+    
+    .service-list {
+      margin: 2.5rem 0;
+      
+      .service-items {
+        list-style: none;
+        padding: 0;
+        
+        li {
+          padding: 0.8rem 0;
+          font-size: 1rem;
+          color: $text-color;
+          border-bottom: 1px solid rgba($border-color, 0.5);
+          transition: all 0.3s ease;
+          
+          &:hover {
+            color: $primary-color;
+            transform: translateX(5px);
+          }
+          
+          &:last-child {
+            border-bottom: none;
+          }
+          
+          i {
+            color: $primary-color;
+            margin-right: 0.8rem;
+            font-size: 1.1rem;
+          }
+        }
+      }
+    }
+    
+    .service-conclusion {
+      font-size: 1.1rem;
+      color: $text-color;
+      line-height: 1.7;
+      margin-top: 2rem;
+      text-align: justify;
+      font-weight: 500;
+      background-color: rgba($primary-color, 0.05);
+      padding: 1.5rem;
+      border-radius: 8px;
+      border-left: 4px solid $primary-color;
+    }
+  }
+}
+
+/* Referanslar Bölümü */
+.references-section {
+  padding: 60px 0;
+  
+  .reference-item {
+    padding: 10px;
+    background-color: $white;
+    border-radius: 4px;
+    box-shadow: 0 2px 6px $shadow-color;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100px;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      box-shadow: 0 4px 12px $shadow-color;
+      transform: translateY(-3px);
+    }
+    
+    img {
+      max-width: 100%;
+      max-height: 80px;
+      object-fit: contain;
+    }
+  }
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .page-header {
+    height: 200px;
+    
+    .page-header-content h1 {
+      font-size: 32px;
+    }
+  }
+  
+  .content-section,
+  .services-section,
+  .references-section {
+    padding: 40px 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .page-header .page-header-content h1 {
+    font-size: 28px;
+  }
+  
+  .section-title h2 {
+    font-size: 26px;
+  }
+}
+
+/* Fragment navigation için highlight animasyonu */
+@keyframes highlightSection {
+  0% {
+    background-color: transparent;
+  }
+  25% {
+    background-color: rgba($primary-color, 0.1);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes expandUnderline {
+  0% {
+    width: 0;
+  }
+  100% {
+    width: 100%;
+  }
+}

@@ -1,0 +1,573 @@
+/* Renk Paleti */
+$primary-color: #F5A623; // Sarı/Turuncu (İş makinaları rengi) 
+$secondary-color: #333333; // Koyu gri
+$text-color: #444444; // Metin rengi
+$light-bg: #f8f9fa; // Açık arkaplan
+$white: #ffffff; // Beyaz
+$border-color: #e9ecef; // Kenarlık rengi
+$hover-color: #E74C3C; // Turuncu/kırmızı hover efekti
+$shadow-color: rgba(0, 0, 0, 0.15); // Gölge rengi
+
+/* Slider Section */
+.slider-section {
+  height: 580px;
+  position: relative;
+  overflow: hidden;
+
+  .slider-container {
+    height: 100%;
+    width: 100%;
+    position: relative;
+
+    .slide {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+
+      .slide-bg {
+        width: 100%;
+        height: 100%;
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+        position: relative;
+
+        &::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: rgba(0, 0, 0, 0.5);
+        }
+
+        .slide-content {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          text-align: center;
+          color: $white;
+          z-index: 1;
+          width: 80%;
+          max-width: 800px;
+
+          h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+          }
+
+          p {
+            font-size: 20px;
+            margin-bottom: 30px;
+          }
+
+          .slide-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+
+            .btn {
+              padding: 12px 30px;
+              border-radius: 4px;
+              font-weight: 600;
+              text-transform: uppercase;
+              transition: all 0.3s ease;
+
+              &.btn-primary {
+                background-color: $primary-color;
+                border: 2px solid $primary-color;
+                color: $white;
+
+                &:hover {
+                  background-color: transparent;
+                  color: $white;
+                }
+              }
+
+              &.btn-secondary {
+                background-color: transparent;
+                border: 2px solid $white;
+                color: $white;
+
+                &:hover {
+                  background-color: $white;
+                  color: $secondary-color;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .overlay-card {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    z-index: 20;
+    /* Higher than content */
+    width: 350px;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 3px solid rgba(255, 255, 255, 0.8);
+    transform: rotate(3deg);
+    /* Slight rotation for style */
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: rotate(0) scale(1.05);
+      border-color: $primary-color;
+    }
+  }
+}
+
+/* Shortcut Boxes Section */
+.shortcut-section {
+  padding: 60px 0;
+  background-color: $light-bg;
+
+  .shortcut-box {
+    margin-bottom: 30px;
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: translateY(-5px);
+    }
+
+    .shortcut-image {
+      position: relative;
+      overflow: hidden;
+      border-radius: 6px;
+      box-shadow: 0 4px 10px $shadow-color;
+
+      img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        transition: all 0.5s ease;
+      }
+
+      .overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.3);
+        transition: all 0.3s ease;
+
+        &:hover {
+          background: rgba(0, 0, 0, 0.5);
+
+          &+img {
+            transform: scale(1.1);
+          }
+        }
+      }
+
+      .shortcut-icon {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 60px;
+        height: 60px;
+        background-color: $primary-color;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        i {
+          color: $white;
+          font-size: 24px;
+        }
+      }
+    }
+
+    .shortcut-text {
+      text-align: center;
+      padding: 20px 15px;
+
+      h4 {
+        font-size: 20px;
+        font-weight: 600;
+        margin: 0;
+        color: $secondary-color;
+      }
+    }
+  }
+}
+
+/* Services Section */
+.services-section {
+  padding: 60px 0;
+  background-color: $white;
+
+  .section-title {
+    margin-bottom: 50px;
+
+    h2 {
+      font-size: 32px;
+      font-weight: 600;
+      color: $secondary-color;
+      position: relative;
+      display: inline-block;
+
+      span {
+        position: relative;
+        z-index: 1;
+
+        &::after {
+          content: '';
+          position: absolute;
+          left: 0;
+          bottom: -5px;
+          width: 100%;
+          height: 3px;
+          background-color: $primary-color;
+        }
+      }
+    }
+  }
+
+  .service-box {
+    background: $white;
+    padding: 2rem;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    height: 100%;
+
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+
+      .service-icon {
+        background-color: $primary-color;
+
+        i {
+          color: $white;
+          transform: scale(1.1);
+        }
+      }
+    }
+
+    .service-icon {
+      width: 80px;
+      height: 80px;
+      background-color: rgba($primary-color, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      transition: all 0.3s ease;
+
+      i {
+        font-size: 2rem;
+        color: $primary-color;
+        transition: all 0.3s ease;
+      }
+
+      img {
+        max-width: 50px;
+        height: auto;
+      }
+    }
+
+    h4 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 15px;
+      color: $secondary-color;
+    }
+
+    p {
+      color: $text-color;
+      margin-bottom: 0;
+      line-height: 1.6;
+    }
+  }
+}
+
+/* References Section */
+.references-section {
+  padding: 60px 0;
+  background-color: $light-bg;
+
+  .section-title {
+    margin-bottom: 50px;
+
+    h2 {
+      font-size: 32px;
+      font-weight: 600;
+      color: $secondary-color;
+      position: relative;
+      display: inline-block;
+
+      span {
+        position: relative;
+        z-index: 1;
+
+        &::after {
+          content: '';
+          position: absolute;
+          left: 0;
+          bottom: -5px;
+          width: 100%;
+          height: 3px;
+          background-color: $primary-color;
+        }
+      }
+    }
+  }
+
+  .reference-item {
+    padding: 10px;
+    background-color: $white;
+    border-radius: 4px;
+    box-shadow: 0 2px 6px $shadow-color;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100px;
+    transition: all 0.3s ease;
+
+    &:hover {
+      box-shadow: 0 4px 12px $shadow-color;
+      transform: translateY(-3px);
+    }
+
+    img {
+      max-width: 100%;
+      max-height: 80px;
+      object-fit: contain;
+    }
+  }
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .slider-section {
+    height: 480px;
+
+    .slider-container .slide .slide-bg .slide-content {
+      h1 {
+        font-size: 36px;
+      }
+
+      p {
+        font-size: 16px;
+      }
+    }
+  }
+
+  .shortcut-box .shortcut-image img {
+    height: 200px;
+  }
+
+  .slider-section .overlay-card {
+    width: 150px;
+    top: 20px;
+    right: 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .slider-section .overlay-card {
+    width: 100px;
+    top: 10px;
+    right: 10px;
+    transform: rotate(0);
+  }
+
+  .slider-section {
+    height: 500px;
+    /* Increased height for mobile to fit both */
+
+    .slider-container .slide .slide-bg .slide-content {
+      top: 65%;
+      /* Move text down */
+
+      h1 {
+        font-size: 24px;
+        margin-bottom: 10px;
+      }
+
+      p {
+        font-size: 14px;
+        margin-bottom: 20px;
+      }
+
+      .slide-buttons {
+        flex-direction: column;
+        gap: 10px;
+
+        .btn {
+          width: 100%;
+          padding: 10px 20px;
+        }
+      }
+    }
+  }
+
+  .slider-section .overlay-card {
+    width: 260px;
+    /* Much larger */
+    top: 30px;
+    right: 50%;
+    transform: translateX(50%);
+    /* Center horizontally */
+    border-width: 2px;
+  }
+}
+
+// Responsive design for machines section
+@media (max-width: 992px) {
+  .services-section {
+    .row {
+      .col-lg-3 {
+        margin-bottom: 2rem;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .services-section {
+    .service-box {
+      padding: 1.5rem;
+
+      .service-icon {
+        width: 70px;
+        height: 70px;
+
+        i {
+          font-size: 1.8rem;
+        }
+      }
+
+      h4 {
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+      }
+
+      p {
+        font-size: 0.9rem;
+      }
+    }
+  }
+}
+
+// U17 görseli için kutuya tam sığacak şekilde stil
+.service-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 768px) {
+  .service-img {
+    height: 150px;
+  }
+}
+
+// Modal/Lightbox stilleri
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 1000;
+}
+
+.modal-gallery {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  z-index: 1001;
+  padding: 2rem 2.5rem 1.5rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 320px;
+  max-width: 90vw;
+  max-height: 90vh;
+}
+
+.modal-img {
+  max-width: 70vw;
+  max-height: 60vh;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.modal-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 18px;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: #333;
+  cursor: pointer;
+  z-index: 1002;
+}
+
+.nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.2);
+  border: none;
+  color: #222;
+  font-size: 2.2rem;
+  cursor: pointer;
+  padding: 0.2em 0.6em;
+  border-radius: 50%;
+  z-index: 1002;
+  transition: background 0.2s;
+}
+
+.nav-btn.left {
+  left: 10px;
+}
+
+.nav-btn.right {
+  right: 10px;
+}
+
+@media (max-width: 768px) {
+  .modal-gallery {
+    padding: 1rem 0.5rem 1rem 0.5rem;
+    min-width: 180px;
+  }
+
+  .modal-img {
+    max-width: 90vw;
+    max-height: 40vh;
+  }
+}

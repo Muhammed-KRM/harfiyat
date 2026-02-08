@@ -1,0 +1,226 @@
+/* You can add global styles to this file, and also import other style files */
+/* ... existing code ... */
+
+/* Deniz Teması Renkleri ve Stiller */
+:root {
+  --sea-blue: #3a7bd5;
+  --light-sea: #d4f1f9;
+  --deep-sea: #1a5276;
+  --sand: #f5deb3;
+  --coral: #ff7f50;
+}
+
+body {
+  background-color: var(--light-sea);
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Ana Sayfa Yapısı */
+.mainBody {
+  max-width: 1400px;
+  margin: 0 auto;
+  background-color: white;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.container-fluid.mainBody {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Mobil için yanlardan boşluk */
+@media (max-width: 768px) {
+  .mainBody {
+    margin-left: 10px;
+    margin-right: 10px;
+  }
+}
+
+/* Deniz Teması Özel Sınıfları */
+.text-marine {
+  color: var(--sea-blue) !important;
+}
+
+.bg-marine {
+  background-color: var(--sea-blue) !important;
+  color: white !important;
+}
+
+.blue-bg {
+  background-color: var(--light-sea);
+  padding: 30px;
+  border-radius: 8px;
+}
+
+.btn-marine {
+  background-color: var(--sea-blue);
+  border-color: var(--sea-blue);
+  color: white;
+}
+
+.btn-marine:hover {
+  background-color: var(--deep-sea);
+  border-color: var(--deep-sea);
+  color: white;
+}
+
+.btn-outline-marine {
+  color: var(--sea-blue);
+  border-color: var(--sea-blue);
+}
+
+.btn-outline-marine:hover {
+  background-color: var(--sea-blue);
+  color: white;
+}
+
+.section-heading {
+  color: var(--deep-sea);
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+.marine-card {
+  border: none;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.marine-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Hero Bölümü Stilleri */
+.hero-section {
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('/assets/images/hero-sea.jpg');
+  background-size: cover;
+  background-position: center;
+  color: white;
+  position: relative;
+  min-height: 60vh;
+}
+
+.hero-section .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(26, 82, 118, 0.4);
+  z-index: 1;
+}
+
+/* Dalga Bölücü Stili */
+.wave-divider {
+  margin-top: -1px;
+}
+
+/* Yat Kartları Stilleri */
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Adım Numarası Stili */
+.step-number {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+/* Simge Kutusu Stili */
+.icon-wrapper {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: rgba(58, 123, 213, 0.1);
+  color: var(--sea-blue);
+}
+
+/* Yer Tutucu Resimler için Stil */
+.placeholder-image {
+  background-color: #e9ecef;
+  border: 1px dashed #adb5bd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 200px;
+}
+
+.placeholder-text {
+  color: #6c757d;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Özel Metin Renkleri */
+.text-sea {
+  color: var(--sea-blue) !important;
+}
+
+.text-deep-sea {
+  color: var(--deep-sea) !important;
+}
+
+.bg-sea {
+  background-color: var(--sea-blue) !important;
+}
+
+.bg-light-sea {
+  background-color: var(--light-sea) !important;
+}
+
+/* Sayfa Bölümü Geçişleri */
+.section-padding {
+  padding: 80px 0;
+}
+
+/* Özel Buton Stilleri */
+.btn-sea {
+  background-color: var(--sea-blue);
+  border-color: var(--sea-blue);
+  color: white;
+}
+
+.btn-sea:hover {
+  background-color: var(--deep-sea);
+  border-color: var(--deep-sea);
+  color: white;
+}
+
+.btn-outline-sea {
+  border-color: var(--sea-blue);
+  color: var(--sea-blue);
+}
+
+.btn-outline-sea:hover {
+  background-color: var(--sea-blue);
+  color: white;
+}
+
+/* Mobil Responsive Ayarları */
+@media (max-width: 768px) {
+  .section-padding {
+    padding: 50px 0;
+  }
+  
+  .min-vh-50 {
+    min-height: 40vh !important;
+  }
+} 
